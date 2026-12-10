@@ -320,6 +320,29 @@ var DAYS={
 };
 var HOME=['home-plank','home-dead-bug','home-reverse-crunch','home-side-plank'];
 
+var MOVES={
+  walk:{t:'Camina en la cinta',s:'3 min, suave: 4–5 km/h, sin cuesta',secs:180,img:'how/treadmill'},
+  walkHill:{t:'Camina en la cinta',s:'3 min, 4–5 km/h con un poco de cuesta (3 %)',secs:180,img:'how/treadmill'},
+  stairs:{t:'Escalera mecánica',s:'3 min, muy despacio',secs:180,img:'how/stair-climber'},
+  march:{t:'Marcha en el sitio',s:'2 min, subiendo las rodillas sin prisa',secs:120,img:'warmup/march'},
+  arms:{t:'Círculos de brazos',s:'10 hacia atrás y 10 hacia delante',img:'warmup/arm-circles'},
+  rotation:{t:'Abre las manos',s:'12, con los codos pegados al cuerpo',img:'warmup/rotation'},
+  wall:{t:'Flexiones en la pared',s:'10, con el cuerpo recto y los codos cerca',img:'warmup/wall-pushup'},
+  swing:{t:'Pierna adelante y atrás',s:'10 por pierna, agarrada, sin dar patadas',img:'warmup/leg-swing'},
+  side:{t:'Pierna al lado',s:'10 por pierna, agarrada, sin inclinarte',img:'warmup/leg-side'},
+  back:{t:'Pierna atrás',s:'10 por pierna, aprieta el culo sin arquear la espalda',img:'warmup/leg-back'},
+  kneeChest:{t:'Rodilla al pecho',s:'8 por pierna, la espalda recta',img:'warmup/knee-chest'},
+  kneeElbow:{t:'Rodilla al codo contrario',s:'10 por lado, apretando la tripa',img:'warmup/knee-elbow'},
+  twist:{t:'Giros de tronco',s:'20 en total, la cadera mirando al frente',img:'warmup/twist'},
+  hinge:{t:'Culo atrás, sin peso',s:'10, espalda recta. Es el ensayo del peso muerto',img:'warmup/hip-hinge'}
+};
+var WARM={
+  sab:{min:6,care:'hombros, codos y espalda',steps:['walk','arms','rotation','wall']},
+  dom:{min:7,care:'rodillas y cadera',steps:['walkHill','swing','side','kneeChest']},
+  libre:{min:7,care:'glúteo, cadera y tripa',steps:['stairs','side','back','kneeElbow','hinge']},
+  casa:{min:4,care:'la tripa y la espalda',steps:['march','kneeElbow','twist']}
+};
+
 var MEALS=[
   ['Desayuno','2 huevos · 2 rebanadas de pan integral · ½ aguacate · 1 plátano · 1 vaso de leche sin lactosa','686'],
   ['Media mañana','4 cucharadas de avena · 1 plátano · 1 puñado de frutos secos','430'],
@@ -492,7 +515,7 @@ function screenHome(){
     var d=DAYS[id];
     h+=listRow('#dia/'+id,pic('img/how/'+d.ex[0]+'.jpg'),d.name+(now===id?'<span class="tag">Hoy</span>':''),d.what+' · '+d.ex.length+' ejercicios');
   });
-  h+=listRow('#casa',pic('img/how/home-plank.jpg'),'Abdomen en casa','10–12 min · sin máquinas');
+  h+=listRow('#casa',pic('img/how/home-plank.jpg'),'Abdomen en casa','Unos 15 min · sin máquinas');
   h+=listRow('#comida',pic('img/hand/plato.jpg'),'Comida','Qué comer, sin pesar nada');
   h+=listRow('#progreso',emoji('📈'),'Mi peso y mi progreso','Apunta 1 vez por semana');
   h+='</ul>';
@@ -535,18 +558,22 @@ function screenDay(id){
 }
 
 function screenWarmup(id){
-  var d=DAYS[id],first=EX[d.ex[0]];
-  function fig(src,alt,cap){return '<figure>'+zoomImg(src,alt)+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'}
-  var h=topbar('#dia/'+id,d.name,'Calentamiento · 5 min');
-  h+='<div class="warm">'+tick(id+'-cal-1','1. Camina en la cinta','3 min, suave: 4–5 km/h, sin cuesta')
-    +'<div class="pics one">'+fig('img/how/treadmill.jpg','Caminar en la cinta')+'</div>'+timer(180,'Empezar 3 min')+'</div>';
-  h+='<div class="warm">'+tick(id+'-cal-2','2. Círculos de brazos y de cadera','10 de brazos hacia atrás + 10 de cadera')
-    +'<div class="pics">'+fig('img/warmup/arm-circles.jpg','Círculos de brazos','Brazos: hacia atrás')+fig('img/warmup/hip-circles.jpg','Círculos de cadera','Cadera: manos en la cintura')+'</div></div>';
-  h+='<div class="warm">'+tick(id+'-cal-3','3. 10 sentadillas sin peso','Baja como si te sentaras en una silla')
-    +'<div class="pics one">'+fig('img/warmup/squat.jpg','Sentadilla sin peso')+'</div></div>';
-  h+='<div class="warm">'+tick(id+'-cal-4','4. 1 serie suave del primer ejercicio',first.n+', con la mitad del peso')
-    +'<div class="pics one">'+fig('img/how/'+d.ex[0]+'.jpg',first.n)+'</div></div>';
-  return h+navButtons('#dia/'+id,'#ej/'+id+'/1','Ejercicio 1')+foot();
+  var home=id==='casa',w=WARM[id],d=DAYS[id],n=0,h;
+  var back=home?'#casa':'#dia/'+id,go=home?'#casa/1':'#ej/'+id+'/1';
+  function step(t,small,img,alt,secs){
+    n++;
+    return '<div class="warm">'+tick(id+'-cal-'+n,n+'. '+t,small)
+      +'<div class="pics one"><figure>'+zoomImg('img/'+img+'.jpg',alt)+'</figure></div>'
+      +(secs?timer(secs,'Empezar '+secs/60+' min'):'')+'</div>';
+  }
+  h=topbar(back,home?'En casa':d.name,'Calentamiento · '+w.min+' min');
+  h+='<section class="s"><p class="note"><b>Hoy preparas '+w.care+'.</b> Todo de pie, suave y sin cansarte. Si algo pincha o te duele una articulación, para.</p></section>';
+  w.steps.forEach(function(k){var m=MOVES[k];h+=step(m.t,m.s,m.img,m.t,m.secs)});
+  if(!home){
+    var first=EX[d.ex[0]];
+    h+=step('2 series suaves de '+first.n,'10 con la mitad del peso, descansa y haz 5 con casi todo'+(first.side?'. Con cada pierna':''),'how/'+d.ex[0],first.n);
+  }
+  return h+navButtons(back,go,'Ejercicio 1')+foot();
 }
 
 function screenExercise(id,i){
@@ -580,8 +607,8 @@ function screenDone(id){
 
 function screenHomeAbs(){
   var h=topbar('#inicio','Inicio','En casa');
-  h+='<div class="head"><span class="kit">'+icon('i-mat','')+'<span>Suelo y esterilla</span></span><div><h1>Abdomen en casa</h1><p>10–12 min, 2 o 3 días por semana</p></div></div>';
-  h+='<section class="s"><p class="note">Haz <b>3 vueltas</b> de estos 4, descansando 30 s entre uno y otro.</p><a class="btn solid" href="#casa/1">Empezar</a></section><ul class="list">';
+  h+='<div class="head"><span class="kit">'+icon('i-mat','')+'<span>Suelo y esterilla</span></span><div><h1>Abdomen en casa</h1><p>Unos 15 min con el calentamiento, 2 o 3 días por semana</p></div></div>';
+  h+='<section class="s"><p class="note">Haz <b>3 vueltas</b> de estos 4, descansando 30 s entre uno y otro.</p><a class="btn solid" href="#calentar/casa">Empezar: calentamiento</a></section><ul class="list">';
   HOME.forEach(function(s,i){h+=listRow('#casa/'+(i+1),pic('img/how/'+s+'.jpg'),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>')});
   h+='</ul><section class="s"><ul class="bul"><li><span>💡</span><span><b>La tripa se marca comiendo bien y bajando grasa.</b> Los abdominales solos no la queman, pero el músculo ya estará listo.</span></li></ul></section>';
   return h+foot();
@@ -590,7 +617,7 @@ function screenHomeAbs(){
 function screenHomeExercise(i){
   var n=HOME.length,slug=HOME[i-1];
   var h=card(slug,{backHref:'#casa',backText:'En casa',right:'Ejercicio '+i+' de '+n,dots:dots(n,i-1),home:1,tickBase:'casa-'+slug});
-  var prev=i>1?'#casa/'+(i-1):'#casa';
+  var prev=i>1?'#casa/'+(i-1):'#calentar/casa';
   if(i<n)return h+navButtons(prev,'#casa/'+(i+1),'Siguiente ejercicio')+foot();
   return h+navButtons(prev,'#casa/1','Otra vuelta: al 1')+'<section class="s" style="border:0;padding-top:0"><a class="btn quiet" href="#inicio" style="margin:0">He hecho las 3 vueltas</a></section>'+foot();
 }
@@ -873,7 +900,7 @@ function route(){
   var p=location.hash.replace(/^#/,'').split('/'),a=p[0],b=p[1],c=Number(p[2]);
   var day=Object.prototype.hasOwnProperty.call(DAYS,b)?DAYS[b]:null;
   if(a==='dia'&&day)return screenDay(b);
-  if(a==='calentar'&&day)return screenWarmup(b);
+  if(a==='calentar'&&(day||b==='casa'))return screenWarmup(b);
   if(a==='ej'&&day&&day.ex[c-1])return screenExercise(b,c);
   if(a==='cardio'&&day&&day.cardio[c-1])return screenCardio(b,c);
   if(a==='fin'&&day)return screenDone(b);
