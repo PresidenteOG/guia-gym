@@ -100,7 +100,7 @@ textarea.field{padding:10px 14px;min-height:110px;font-size:16px;resize:vertical
 .ab .n i{font-style:normal;font-size:16px;color:var(--mute);font-weight:400;margin-left:3px}
 .ab .n.g{color:var(--acc)}
 .list{list-style:none}
-.list a{display:grid;grid-template-columns:60px 1fr 22px;gap:14px;align-items:center;min-height:84px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none}
+.list a,.list li>div{display:grid;grid-template-columns:60px 1fr 22px;gap:14px;align-items:center;min-height:84px;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none}
 .list img,.list .em{width:60px;height:60px;border-radius:12px;object-fit:cover;display:block;background:var(--row)}
 .list .em{display:grid;place-items:center;font-size:28px}
 .list b{display:block;font-size:19px;line-height:1.2}
@@ -232,7 +232,7 @@ var EX={
   tempo:[up(1,'sube',1),down(3,'baja contando 3')],
   m:'Bíceps',md:'El músculo de delante del brazo.',
   cues:[['Codos pegados',' al cuerpo.'],['Sin balanceo',': si tienes que coger impulso, pesa demasiado.']]},
-'ab-crunch-machine':{n:'Abdominales en máquina',sub:'Encoger la tripa contra el peso',photo:1,sets:3,reps:'15',rest:45,
+'ab-crunch-machine':{n:'Abdominales en máquina',sub:'Encoger la tripa contra el peso',photo:1,sets:3,reps:'15',rest:60,
   tempo:[down(1,'aprieta',1),up(2,'vuelve contando 2')],
   m:'Abdomen',md:'La tripa.',
   cues:[['Encoge la tripa',': acerca las costillas a la cadera.'],['No tires con los brazos',' y suelta el aire al apretar.']]},
@@ -257,7 +257,7 @@ var EX={
   tempo:[down(1,'dobla',1),up(3,'vuelve contando 3')],
   m:'Isquios',md:'El músculo de detrás del muslo.',
   cues:[['Rodillo justo encima de los talones',' y espalda pegada.'],['Vuelve despacio',', sin dejar que el peso tire de ti.']]},
-'calf-seated':{n:'Gemelos sentada',sub:'Subir y bajar los talones',photo:1,sets:3,reps:'15',rest:45,
+'calf-seated':{n:'Gemelos sentada',sub:'Subir y bajar los talones',photo:1,sets:3,reps:'15',rest:60,
   tempo:[up(1,'sube',1),hold(1,'aguanta',1),down(2,'baja contando 2')],
   m:'Pantorrilla',md:'Sentada trabaja sobre todo el sóleo, que está debajo de los gemelos.',
   cues:[['Almohadilla encima de los muslos',', y solo la punta de los pies en la plataforma.'],['Baja bien el talón',' y sube todo lo que puedas, sin rebotar.']]},
@@ -274,12 +274,12 @@ var EX={
   tempo:[down(3,'baja contando 3'),up(1,'sube',1)],
   m:'Isquios y glúteo',md:'Detrás del muslo y el culo.',
   cues:[['Culo hacia atrás',', espalda recta y rodillas un poco dobladas.'],['Mancuernas pegadas a las piernas',': baja hasta notar que tira detrás del muslo.']]},
-'plank-dynamic':{n:'Plancha que sube y baja',sub:'De los codos a las manos y vuelta',kit:['i-mat','Solo esterilla'],sets:3,reps:'8',rest:45,
+'plank-dynamic':{n:'Plancha que sube y baja',sub:'De los codos a las manos y vuelta',kit:['i-mat','Solo esterilla'],sets:3,reps:'8',rest:60,
   tempo:[hold(1,'un apoyo por segundo, sin mover la cadera',1)],
   m:'Abdomen',md:'La tripa. Los brazos también trabajan.',
   note:'1 repetición = subir a las dos manos y volver a los dos codos.',
   cues:[['Cadera quieta',', sin girar de lado a lado.'],['¿Cuesta mucho?',' Separa más los pies o apoya las rodillas.']]},
-'lying-leg-raise':{n:'Elevación de piernas tumbada',sub:'Boca arriba, subir las piernas',kit:['i-mat','Solo esterilla'],sets:3,reps:'12',rest:45,
+'lying-leg-raise':{n:'Elevación de piernas tumbada',sub:'Boca arriba, subir las piernas',kit:['i-mat','Solo esterilla'],sets:3,reps:'12',rest:60,
   tempo:[up(1,'sube',1),down(3,'baja contando 3')],
   m:'Abdomen bajo',md:'La tripa, por debajo del ombligo.',
   cues:[['Zona baja de la espalda pegada',' al suelo.'],['Si se despega',', baja menos o dobla las rodillas.']]},
@@ -342,6 +342,16 @@ var WARM={
   libre:{min:7,care:'glúteo, cadera y tripa',steps:['stairs','side','back','kneeElbow','hinge']},
   casa:{min:4,care:'la tripa y la espalda',steps:['march','kneeElbow','twist']}
 };
+
+var WEEK=[
+  ['Lunes','Tripa en casa','Unos 15 min','casa'],
+  ['Martes','Descanso','Sin pesas','😴'],
+  ['Miércoles','Glúteos + abdomen','Gym · tu día libre','libre'],
+  ['Jueves','Descanso','Sin pesas','😴'],
+  ['Viernes','Descanso','Mañana toca gym','😴'],
+  ['Sábado','Brazos + espalda','Gym','sab'],
+  ['Domingo','Piernas + glúteos','Gym','dom']
+];
 
 var MEALS=[
   ['Desayuno','2 huevos · 2 rebanadas de pan integral · ½ aguacate · 1 plátano · 1 vaso de leche sin lactosa','686'],
@@ -507,10 +517,11 @@ function navButtons(prev,next,nextText){
 /* ---------- screens ---------- */
 
 function screenHome(){
-  var dow=new Date().getDay(),now={6:'sab',0:'dom'}[dow];
+  var dow=new Date().getDay(),now={3:'libre',6:'sab',0:'dom'}[dow];
   var h='<div class="head" style="padding-top:calc(20px + env(safe-area-inset-top))"><img class="thumb" src="img/hero.jpg" alt=""><div><h1>Este es tu plan 💪</h1><p>3 días de gym. Una cosa a la vez.</p></div></div>';
   h+='<div class="ab"><div><b class="k">Tu peso ahora</b><span class="n" data-now></span></div><div><b class="k">Tu meta</b><span class="n g">'+GOAL+' kg</span></div></div>';
   h+='<div class="dh"><h2>¿Qué toca?</h2><span>Cada día dura unos 60 min</span></div><ul class="list">';
+  h+=listRow('#semana',emoji('🗓️'),'Mi semana y descanso','Qué día entrenar y cuál parar');
   Object.keys(DAYS).forEach(function(id){
     var d=DAYS[id];
     h+=listRow('#dia/'+id,pic('img/how/'+d.ex[0]+'.jpg'),d.name+(now===id?'<span class="tag">Hoy</span>':''),d.what+' · '+d.ex.length+' ejercicios');
@@ -520,7 +531,7 @@ function screenHome(){
   h+=listRow('#progreso',emoji('📈'),'Mi peso y mi progreso','Apunta 1 vez por semana');
   h+='</ul>';
   h+='<section class="s"><div class="sh"><h2>Cómo va esto</h2></div><ul class="bul">'
-    +'<li><span>1️⃣</span><span>Elige el día. Cada día vale por sí solo, en el orden que quieras.</span></li>'
+    +'<li><span>1️⃣</span><span>Elige el día. En <b>Mi semana y descanso</b> ves cuándo toca cada uno.</span></li>'
     +'<li><span>2️⃣</span><span>Primero el <b>calentamiento</b>. Luego ejercicio 1, ejercicio 2…</span></li>'
     +'<li><span>3️⃣</span><span>Pega tu TikTok favorito en cada ejercicio.</span></li>'
     +'<li><span>✏️</span><span>En cada ejercicio puedes apuntar tus kilos y cambiar series o repeticiones.</span></li>'
@@ -540,6 +551,29 @@ function screenHome(){
       ['Bíceps y tríceps','Delante del brazo y detrás del brazo.'],
       ['Abdomen','La tripa.']].map(function(g){return '<dt>'+g[0]+'</dt><dd>'+g[1]+'</dd>'}).join('')
     +'</dl></details>';
+  return h+foot();
+}
+
+function screenWeek(){
+  var today=(new Date().getDay()+6)%7;
+  var h=topbar('#inicio','Inicio','Mi semana');
+  h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🗓️</span><div><h1>Tu semana</h1><p>3 días de gym, 1 de tripa en casa y 3 sin entrenar</p></div></div><ul class="list">';
+  WEEK.forEach(function(w,i){
+    var title=w[0]+(i===today?'<span class="tag">Hoy</span>':''),small=w[1]+' · '+w[2];
+    if(DAYS[w[3]])h+=listRow('#dia/'+w[3],pic('img/how/'+DAYS[w[3]].ex[0]+'.jpg'),title,small);
+    else if(w[3]==='casa')h+=listRow('#casa',pic('img/how/home-plank.jpg'),title,small);
+    else h+='<li><div>'+emoji(w[3])+'<span><b>'+title+'</b><small>'+small+'</small></span></div></li>';
+  });
+  h+='</ul><section class="s"><div class="sh"><h2>Cómo descansar</h2></div><ul class="bul">'
+    +'<li><span>😴</span><span><b>Duerme de 7 a 9 horas.</b> Dormir poco frena la recuperación.</span></li>'
+    +'<li><span>🔁</span><span><b>Mismo músculo, no dos días seguidos.</b> Sábado y domingo van juntos porque trabajan cosas distintas.</span></li>'
+    +'<li><span>⏱️</span><span><b>El cronómetro entre series es el mínimo.</b> Si aún te falta aire, espera más.</span></li>'
+    +'<li><span>🚶</span><span><b>Día sin entrenar:</b> haz tu vida normal. Pasear está bien.</span></li>'
+    +'<li><span>🥱</span><span><b>¿Reventada o has dormido fatal?</b> Pon menos peso o cámbialo de día. No pasa nada.</span></li></ul></section>';
+  h+='<section class="s"><div class="sh"><h2>Agujetas o algo más</h2></div><ul class="bul">'
+    +'<li><span>✅</span><span><b>Agujetas:</b> aparecen al día siguiente o a los dos días y van a menos solas. Muy normal al empezar.</span></li>'
+    +'<li><span>🛑</span><span><b>Para y ve al médico</b> si es un pinchazo, si se hincha, si dura más de una semana o si el pis sale muy oscuro.</span></li></ul></section>';
+  h+='<section class="s"><p class="note"><b>¿Tu día libre no es miércoles?</b> Ponlo el martes o el jueves. Si es el martes, pasa la tripa en casa al jueves.</p></section>';
   return h+foot();
 }
 
@@ -607,10 +641,10 @@ function screenDone(id){
 
 function screenHomeAbs(){
   var h=topbar('#inicio','Inicio','En casa');
-  h+='<div class="head"><span class="kit">'+icon('i-mat','')+'<span>Suelo y esterilla</span></span><div><h1>Abdomen en casa</h1><p>Unos 15 min con el calentamiento, 2 o 3 días por semana</p></div></div>';
+  h+='<div class="head"><span class="kit">'+icon('i-mat','')+'<span>Suelo y esterilla</span></span><div><h1>Abdomen en casa</h1><p>Unos 15 min con el calentamiento, 1 día por semana: el lunes</p></div></div>';
   h+='<section class="s"><p class="note">Haz <b>3 vueltas</b> de estos 4, descansando 30 s entre uno y otro.</p><a class="btn solid" href="#calentar/casa">Empezar: calentamiento</a></section><ul class="list">';
   HOME.forEach(function(s,i){h+=listRow('#casa/'+(i+1),pic('img/how/'+s+'.jpg'),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>')});
-  h+='</ul><section class="s"><ul class="bul"><li><span>💡</span><span><b>La tripa se marca comiendo bien y bajando grasa.</b> Los abdominales solos no la queman, pero el músculo ya estará listo.</span></li></ul></section>';
+  h+='</ul><section class="s"><ul class="bul"><li><span>💡</span><span><b>Que la tripa se marque depende sobre todo de la grasa que la cubre.</b> Los abdominales fortalecen el músculo, pero no queman esa grasa.</span></li></ul></section>';
   return h+foot();
 }
 
@@ -625,7 +659,7 @@ function screenHomeExercise(i){
 function screenFood(){
   var h=topbar('#inicio','Inicio','Comida');
   h+='<div class="ab"><div>'+icon('i-drop','')+'<b class="k">Calorías = gasolina</b><small>Se escribe «kcal». Sin gasolina, el músculo no crece.</small><span class="n">~2.700<i>kcal</i></span></div>'
-    +'<div>'+icon('i-brick','')+'<b class="k">Proteína = ladrillos</b><small>Con ellos el cuerpo construye músculo.</small><span class="n">115–140<i>g</i></span></div></div>';
+    +'<div>'+icon('i-brick','')+'<b class="k">Proteína = ladrillos</b><small>Con ellos el cuerpo construye músculo.</small><span class="n">90–125<i>g</i></span></div></div>';
   h+='<p class="note" style="padding:12px 16px 0">Son tus números de cada día. <b>Tú no cuentes</b>: sigue las cantidades de abajo.</p>';
   h+='<div class="dh"><h2>Un día de ejemplo</h2><span>Sin lactosa · en unidades</span></div><ul class="day">';
   MEALS.forEach(function(m,i){
@@ -905,6 +939,7 @@ function route(){
   if(a==='cardio'&&day&&day.cardio[c-1])return screenCardio(b,c);
   if(a==='fin'&&day)return screenDone(b);
   if(a==='casa')return HOME[Number(b)-1]?screenHomeExercise(Number(b)):screenHomeAbs();
+  if(a==='semana')return screenWeek();
   if(a==='comida')return screenFood();
   if(a==='progreso')return screenProgress();
   return screenHome();
