@@ -412,6 +412,7 @@ function timer(seconds,label){
   return '<button class="btn" type="button" data-timer="'+seconds+'" data-label="'+label+'">'+icon('i-clock')+'<span aria-live="polite">'+label+'</span></button>';
 }
 function zoomImg(src,alt){return '<button type="button" class="zoom" data-zoom="'+src+'" aria-label="Ver en grande: '+alt+'"><img src="'+src+'" alt="'+alt+'"></button>'}
+function rowImg(s){return 'img/'+(EX[s].photo?'machine':'how')+'/'+s+'.jpg'}
 function listRow(href,pic,title,small){
   return '<li><a href="'+href+'">'+pic+'<span><b>'+title+'</b><small>'+small+'</small></span>'+icon('i-next','chev')+'</a></li>';
 }
@@ -522,13 +523,13 @@ function screenHome(){
 function screenDay(id){
   var d=DAYS[id];
   var h=topbar('#inicio','Inicio',d.name);
-  h+='<div class="head"><img class="thumb" src="img/how/'+d.ex[0]+'.jpg" alt=""><div><h1>'+d.what+'</h1><p>Unos 60 min con el calentamiento</p></div></div>';
+  h+='<div class="head"><img class="thumb" src="'+rowImg(d.ex[0])+'" alt=""><div><h1>'+d.what+'</h1><p>Unos 60 min con el calentamiento</p></div></div>';
   h+='<section class="s" style="padding-top:6px"><a class="btn solid" href="#calentar/'+id+'">Empezar: calentamiento</a></section><ul class="list">';
   d.ex.forEach(function(s,i){
-    h+=listRow('#ej/'+id+'/'+(i+1),pic('img/how/'+s+'.jpg'),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>');
+    h+=listRow('#ej/'+id+'/'+(i+1),pic(rowImg(s)),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>');
   });
   d.cardio.forEach(function(c,i){
-    h+=listRow('#cardio/'+id+'/'+(i+1),pic('img/how/'+c.s+'.jpg'),EX[c.s].n,(i?'O esta, en lugar de la cinta':'Al final, si te apetece')+' · '+c.min+' min');
+    h+=listRow('#cardio/'+id+'/'+(i+1),pic(rowImg(c.s)),EX[c.s].n,(i?'O esta, en lugar de la cinta':'Al final, si te apetece')+' · '+c.min+' min');
   });
   return h+'</ul>'+foot();
 }
@@ -572,7 +573,7 @@ function screenDone(id){
   var d=DAYS[id];
   var h=topbar('#dia/'+id,d.name,'¡Hecho!');
   h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🙌</span><div><h1>Día terminado</h1><p>Muy bien. Te queda el cardio, si te apetece.</p></div></div><ul class="list">';
-  d.cardio.forEach(function(c,i){h+=listRow('#cardio/'+id+'/'+(i+1),pic('img/how/'+c.s+'.jpg'),EX[c.s].n,c.min+' min · opcional')});
+  d.cardio.forEach(function(c,i){h+=listRow('#cardio/'+id+'/'+(i+1),pic(rowImg(c.s)),EX[c.s].n,c.min+' min · opcional')});
   h+='</ul>'+progressionRule();
   return h+navButtons('','#inicio','Volver al inicio')+foot();
 }
