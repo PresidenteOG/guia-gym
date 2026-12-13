@@ -550,7 +550,7 @@ function screenHome(){
   });
   h+=listRow('#casa',pic('img/how/home-plank.jpg'),'Abdomen en casa','Unos 15 min · sin máquinas');
   h+=listRow('#comida',pic('img/hand/plato.jpg'),'Comida','Qué comer, sin pesar nada');
-  h+=listRow('#evitar',emoji('🚫'),'Máquinas que mejor evitar','Solo 3 cosas, pero importantes');
+  h+=listRow('#evitar',emoji('🚫'),'Máquinas que mejor evitar','Cuáles y por qué');
   h+=listRow('#musculo',emoji('💪'),'¿Me pondré muy fuerte?','Difícil, y menos en 8 semanas');
   h+=listRow('#progreso',emoji('📈'),'Mi peso y mi progreso','Apunta 1 vez por semana');
   h+='</ul>';
@@ -603,11 +603,12 @@ function screenWeek(){
 
 function screenAvoid(){
   var h=topbar('#inicio','Inicio','Máquinas');
-  h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🚫</span><div><h1>Máquinas que mejor evitar</h1><p>Casi todo vale. Solo estas 3 cosas, no</p></div></div>';
+  h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🚫</span><div><h1>Máquinas que mejor evitar</h1><p>Casi todas valen. Estas, con su porqué</p></div></div>';
   h+='<section class="s"><ul class="bul">'
-    +'<li><span>🙆</span><span><b>Jalón o press de hombro por detrás de la nuca.</b> Pone el hombro en una postura incómoda y no ganas nada. El jalón, siempre al pecho.</span></li>'
-    +'<li><span>🪑</span><span><b>Cualquier máquina mal ajustada.</b> Asiento, almohadilla y agarres a tu medida. Pide al personal del gym que te lo ajuste.</span></li>'
-    +'<li><span>🛑</span><span><b>Seguir con dolor de articulación o un pinchazo.</b> Agujetas sí; un pinchazo, para.</span></li></ul></section>';
+    +'<li><span>🚫</span><span><b>No uses: jalón o press de hombro por detrás de la nuca.</b> El hombro queda abierto y girado hacia fuera, que es la postura donde más fácil se inestabiliza. No ganas nada frente a hacerlo por delante. Haz el jalón al pecho.</span></li>'
+    +'<li><span>⚠️</span><span><b>Con cuidado: extensión de cuádriceps.</b> Con la rodilla casi estirada carga más la rótula. Poco peso, despacio. Si te duele delante de la rodilla, sáltala: la prensa de piernas ya trabaja ese músculo.</span></li>'
+    +'<li><span>💤</span><span><b>No sirve para lo que se cree: aductor y abductor.</b> No son peligrosas y dan fuerza de cadera, pero no queman la grasa del muslo. Eso solo baja con comer y moverte en general.</span></li></ul></section>';
+  h+='<section class="s"><p class="note"><b>Para todas:</b> ajusta bien asiento, almohadilla y agarres (el personal del gym te ayuda). Agujetas sí; un pinchazo en una articulación, para.</p></section>';
   return h+foot();
 }
 
