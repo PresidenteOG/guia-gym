@@ -106,6 +106,9 @@ textarea.field{padding:10px 14px;min-height:110px;font-size:16px;resize:vertical
 .list b{display:block;font-size:19px;line-height:1.2}
 .list small{display:block;color:var(--mute);font-size:15px;line-height:1.3;margin-top:2px}
 .list .chev{width:22px;height:22px;color:var(--mute)}
+.cps{display:block;margin-top:2px}
+.cp{font-style:normal;display:inline-block;border:1px solid var(--line);border-radius:6px;font-size:12.5px;font-weight:600;padding:0 6px;margin:3px 4px 0 0;color:var(--mute);line-height:1.5}
+.cps.big{margin:6px 0 0}
 .tag{display:inline-block;background:var(--acc);color:var(--accink);border-radius:6px;font-size:13px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
 .bul{list-style:none}
 .bul li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.35}
@@ -320,6 +323,20 @@ var DAYS={
   dom:{name:'Domingo',what:'Piernas + glúteos',ex:['leg-press','bulgarian-split-squat','hip-thrust-machine','leg-extension','leg-curl','calf-seated'],
     cardio:[{s:'treadmill',min:15,vals:[['Velocidad','4,5–5,5 km/h'],['Cuesta','6–10 %']],tip:'La cuesta es el botón «incline» o «inclinación». Empieza en 6.'}]}
 };
+var TAGS={
+  'lat-pulldown':['Espalda','Brazo'],'low-row':['Espalda','Brazo'],'bent-over-row-db':['Espalda','Brazo'],
+  'arm-curl-machine':['Brazo'],'arm-extension-machine':['Brazo'],'db-curl':['Brazo'],'cable-triceps-overhead':['Brazo'],
+  'leg-press':['Pierna'],'bulgarian-split-squat':['Pierna'],'hip-thrust-machine':['Pierna'],'leg-extension':['Pierna'],
+  'leg-curl':['Pierna'],'calf-seated':['Pierna'],'glute-rear-kick':['Pierna'],'standing-abductor':['Pierna'],'rdl-db':['Pierna'],
+  'ab-crunch-machine':['Abdomen'],'plank-dynamic':['Abdomen'],'lying-leg-raise':['Abdomen'],
+  'home-plank':['Abdomen'],'home-dead-bug':['Abdomen'],'home-reverse-crunch':['Abdomen'],'home-side-plank':['Abdomen']
+};
+var CORE={
+  mar:['lat-pulldown','arm-curl-machine','arm-extension-machine'],
+  jue:['leg-press','rdl-db','glute-rear-kick'],
+  sab:['lat-pulldown','db-curl','cable-triceps-overhead'],
+  dom:['leg-press','bulgarian-split-squat','hip-thrust-machine']
+};
 var HOME=['home-plank','home-dead-bug','home-reverse-crunch','home-side-plank'];
 
 var MOVES={
@@ -452,6 +469,8 @@ function rowImg(s){return 'img/'+(EX[s].photo?'machine':'how')+'/'+s+'.jpg'}
 function listRow(href,pic,title,small){
   return '<li><a href="'+href+'">'+pic+'<span><b>'+title+'</b><small>'+small+'</small></span>'+icon('i-next','chev')+'</a></li>';
 }
+function chips(slug){return (TAGS[slug]||[]).map(function(t){return '<i class="cp">'+t+'</i>'}).join('')}
+function isCore(id,slug){return !!CORE[id]&&CORE[id].indexOf(slug)>-1}
 function pic(src){return '<img src="'+src+'" alt="" loading="lazy">'}
 function emoji(e){return '<span class="em" aria-hidden="true">'+e+'</span>'}
 
@@ -472,7 +491,7 @@ function card(slug,opt){
     ?'<button type="button" class="zoom" data-zoom="img/machine/'+slug+'.jpg" aria-label="Ver la máquina en grande"><img class="thumb" src="img/machine/'+slug+'.jpg" alt="Máquina: '+e.n+'"></button>'
     :'<div class="kit">'+icon(e.kit[0],'')+'<span>Sin máquina<br>'+e.kit[1]+'</span></div>';
   var h=topbar(opt.backHref,opt.backText,opt.right,opt.dots);
-  h+='<div class="head">'+thumb+'<div><h1>'+e.n+'</h1><p>'+(cardio?'Cardio = para el corazón y el aguante':e.sub)+'</p></div></div>';
+  h+='<div class="head">'+thumb+'<div><h1>'+e.n+'</h1><p>'+(cardio?'Cardio = para el corazón y el aguante':e.sub)+'</p>'+(cardio?'':'<span class="cps big">'+(opt.core?'<span class="tag" style="margin-left:0;margin-right:6px">Esencial</span>':'')+chips(slug)+'</span>')+'</div></div>';
 
   if(cardio){
     h+='<section class="s"><div class="sh"><h2>Tiempo · opcional</h2><span>'+cardio.min+' min</span></div>'
@@ -531,7 +550,7 @@ function screenHome(){
   });
   h+=listRow('#casa',pic('img/how/home-plank.jpg'),'Abdomen en casa','Unos 15 min · sin máquinas');
   h+=listRow('#comida',pic('img/hand/plato.jpg'),'Comida','Qué comer, sin pesar nada');
-  h+=listRow('#evitar',emoji('🚫'),'Máquinas que mejor evitar','Y qué hacer en su lugar');
+  h+=listRow('#evitar',emoji('🚫'),'Máquinas que mejor evitar','Solo 3 cosas, pero importantes');
   h+=listRow('#musculo',emoji('💪'),'¿Me pondré muy fuerte?','Difícil, y menos en 8 semanas');
   h+=listRow('#progreso',emoji('📈'),'Mi peso y mi progreso','Apunta 1 vez por semana');
   h+='</ul>';
@@ -584,16 +603,11 @@ function screenWeek(){
 
 function screenAvoid(){
   var h=topbar('#inicio','Inicio','Máquinas');
-  h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🚫</span><div><h1>Máquinas que mejor evitar</h1><p>Casi todo vale. Estas pocas, mejor no</p></div></div>';
+  h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🚫</span><div><h1>Máquinas que mejor evitar</h1><p>Casi todo vale. Solo estas 3 cosas, no</p></div></div>';
   h+='<section class="s"><ul class="bul">'
-    +'<li><span>🦵</span><span><b>Aductor (muslo interno).</b> No se puede quemar la grasa de una zona. Salta esta. Tu abductor de pie sí vale: trabaja el glúteo.</span></li>'
-    +'<li><span>🌀</span><span><b>Giro de tronco y flexión lateral con peso.</b> Aportan poco y giran la espalda con carga. La plancha lateral hace lo mismo con menos riesgo.</span></li>'
-    +'<li><span>🔙</span><span><b>Banco romano o lumbares, con peso o a tirones.</b> Despacio y sin peso está bien; con peso, no.</span></li>'
-    +'<li><span>🦵</span><span><b>Extensión de cuádriceps con mucho peso.</b> Castiga la rodilla. Poco peso y despacio, o sáltala.</span></li>'
-    +'<li><span>🙆</span><span><b>Jalón o press de hombro por detrás de la nuca.</b> Fuerzan el hombro. El jalón, siempre al pecho.</span></li>'
-    +'<li><span>🏋️</span><span><b>Sentadilla en Smith con los pies muy adelantados.</b> Carga rodillas y espalda. Usa la prensa de piernas.</span></li>'
-    +'<li><span>🪑</span><span><b>Cualquier máquina mal ajustada.</b> Asiento, almohadilla y agarres a tu medida. Pide al personal del gym que te lo ajuste.</span></li></ul></section>';
-  h+='<section class="s"><p class="note"><b>Regla de oro:</b> si notas un pinchazo, para. Agujetas sí; dolor de articulación, no.</p></section>';
+    +'<li><span>🙆</span><span><b>Jalón o press de hombro por detrás de la nuca.</b> Pone el hombro en una postura incómoda y no ganas nada. El jalón, siempre al pecho.</span></li>'
+    +'<li><span>🪑</span><span><b>Cualquier máquina mal ajustada.</b> Asiento, almohadilla y agarres a tu medida. Pide al personal del gym que te lo ajuste.</span></li>'
+    +'<li><span>🛑</span><span><b>Seguir con dolor de articulación o un pinchazo.</b> Agujetas sí; un pinchazo, para.</span></li></ul></section>';
   return h+foot();
 }
 
@@ -606,7 +620,7 @@ function screenMuscle(){
     +'<li><span>🔢</span><span><b>10–15 repeticiones y para cuando te queden 2 por hacer.</b> No hace falta llegar al límite.</span></li>'
     +'<li><span>⚖️</span><span><b>¿Subes más de 0,5 kg por semana?</b> Quita un tentempié. Lo tienes explicado en <b>Mi peso y mi progreso</b>.</span></li>'
     +'<li><span>🍑</span><span><b>Piernas y glúteos son lo que más rápido crece.</b> Si no quieres más volumen ahí, usa menos peso y más repeticiones.</span></li>'
-    +'<li><span>🚫</span><span><b>Los ejercicios de brazo no adelgazan el brazo.</b> No se pierde grasa de una sola zona. Dan firmeza y buena postura.</span></li>'
+    +'<li><span>🚫</span><span><b>Ningún ejercicio adelgaza una zona concreta</b>, ni los de brazo ni los de muslo interno. La grasa baja de todo el cuerpo a la vez. El ejercicio da firmeza y buena postura.</span></li>'
     +'<li><span>🪞</span><span><b>Mírate al espejo y en la ropa, no solo en la báscula.</b> El cuerpo cambia aunque el número tarde.</span></li></ul></section>';
   return h+foot();
 }
@@ -615,9 +629,10 @@ function screenDay(id){
   var d=DAYS[id];
   var h=topbar('#inicio','Inicio',d.name);
   h+='<div class="head"><img class="thumb" src="'+rowImg(d.ex[0])+'" alt=""><div><h1>'+d.what+'</h1><p>Unos '+Math.round((WARM[id].min+5*d.ex.length)/5)*5+' min con el calentamiento</p></div></div>';
-  h+='<section class="s" style="padding-top:6px"><a class="btn solid" href="#calentar/'+id+'">Empezar: calentamiento</a></section><ul class="list">';
+  h+='<section class="s" style="padding-top:6px"><a class="btn solid" href="#calentar/'+id+'">Empezar: calentamiento</a>'
+    +'<p class="note" style="margin-top:10px"><b>¿Poco tiempo?</b> Haz solo los marcados <span class="tag" style="margin-left:0">Esencial</span>: unos '+Math.round((WARM[id].min+5*CORE[id].length)/5)*5+' min con el calentamiento. Los demás, si te da la hora.</p></section><ul class="list">';
   d.ex.forEach(function(s,i){
-    h+=listRow('#ej/'+id+'/'+(i+1),pic(rowImg(s)),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>');
+    h+=listRow('#ej/'+id+'/'+(i+1),pic(rowImg(s)),(i+1)+'. '+EX[s].n+(isCore(id,s)?'<span class="tag">Esencial</span>':''),'<span data-sum="'+s+'"></span><span class="cps">'+chips(s)+'</span>');
   });
   d.cardio.forEach(function(c,i){
     h+=listRow('#cardio/'+id+'/'+(i+1),pic(rowImg(c.s)),EX[c.s].n,(i?'O esta, en lugar de la cinta':'Al final, si te apetece')+' · '+c.min+' min');
@@ -646,7 +661,7 @@ function screenWarmup(id){
 
 function screenExercise(id,i){
   var d=DAYS[id],n=d.ex.length,slug=d.ex[i-1];
-  var h=card(slug,{backHref:'#dia/'+id,backText:d.name,right:'Ejercicio '+i+' de '+n,dots:dots(n,i-1),tickBase:id+'-'+slug});
+  var h=card(slug,{backHref:'#dia/'+id,backText:d.name,right:'Ejercicio '+i+' de '+n,dots:dots(n,i-1),tickBase:id+'-'+slug,core:isCore(id,slug)});
   var next=i<n?'#ej/'+id+'/'+(i+1):'#fin/'+id;
   return h+navButtons(i>1?'#ej/'+id+'/'+(i-1):'#calentar/'+id,next,i<n?'Siguiente ejercicio':'He terminado')+foot();
 }
@@ -677,7 +692,7 @@ function screenHomeAbs(){
   var h=topbar('#inicio','Inicio','En casa');
   h+='<div class="head"><span class="kit">'+icon('i-mat','')+'<span>Suelo y esterilla</span></span><div><h1>Abdomen en casa</h1><p>Unos 15 min con el calentamiento, 2 días por semana: lunes y viernes</p></div></div>';
   h+='<section class="s"><p class="note">Haz <b>3 vueltas</b> de estos 4, descansando 30 s entre uno y otro.</p><a class="btn solid" href="#calentar/casa">Empezar: calentamiento</a></section><ul class="list">';
-  HOME.forEach(function(s,i){h+=listRow('#casa/'+(i+1),pic('img/how/'+s+'.jpg'),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span>')});
+  HOME.forEach(function(s,i){h+=listRow('#casa/'+(i+1),pic('img/how/'+s+'.jpg'),(i+1)+'. '+EX[s].n,'<span data-sum="'+s+'"></span><span class="cps">'+chips(s)+'</span>')});
   h+='</ul><section class="s"><ul class="bul"><li><span>💡</span><span><b>Que la tripa se marque depende sobre todo de la grasa que la cubre.</b> Los abdominales fortalecen el músculo, pero no queman esa grasa.</span></li></ul></section>';
   return h+foot();
 }
