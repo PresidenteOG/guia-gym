@@ -274,6 +274,16 @@ var EX={
   tempo:[up(1,'abre',1),down(3,'vuelve contando 3')],
   m:'Glúteo medio',md:'El lado de la cadera.',
   cues:[['Cuerpo recto',', bien agarrada.'],['Abre desde la cadera',', sin inclinarte para ayudarte.']]},
+'seated-abductor':{n:'Abductor en máquina',sub:'Sentada, abres las rodillas contra el peso',photo:1,sets:3,reps:'15',rest:60,
+  note:'Da fuerza de cadera, pero no quema la grasa del muslo: eso no se puede elegir.',
+  tempo:[up(1,'abre',1),down(3,'vuelve contando 3')],
+  m:'Glúteo medio',md:'El lado de la cadera.',
+  cues:[['Espalda pegada',' al respaldo y culo al fondo del asiento.'],['Abre sin lanzar',' y vuelve despacio, sin que las almohadillas choquen.']]},
+'seated-adductor':{n:'Aductor en máquina',sub:'Aducir = juntar las piernas',photo:1,sets:3,reps:'15',rest:60,
+  note:'Da fuerza de cadera, pero no quema la grasa del muslo: eso no se puede elegir.',
+  tempo:[down(1,'junta',1),up(3,'vuelve contando 3')],
+  m:'Aductores',md:'La parte de dentro del muslo.',
+  cues:[['Empieza con las piernas poco abiertas',': el tope se regula en la máquina.'],['Junta sin rebotar',' y vuelve despacio contando 3.']]},
 'rdl-db':{n:'Peso muerto rumano',sub:'Inclinarte sacando el culo atrás',kit:['i-db','Solo mancuernas'],sets:3,reps:'10–12',rest:90,
   tempo:[down(3,'baja contando 3'),up(1,'sube',1)],
   m:'Isquios y glúteo',md:'Detrás del muslo y el culo.',
@@ -316,18 +326,18 @@ var EX={
 var DAYS={
   mar:{name:'Martes',what:'Brazos + espalda',ex:['lat-pulldown','low-row','bent-over-row-db','arm-curl-machine','arm-extension-machine'],
     cardio:[{s:'stair-climber',min:10,vals:[['Velocidad','Baja'],['Esfuerzo','Suave']],tip:'Cada máquina numera los niveles a su manera. Elige uno bajo, que te deje hablar.'}]},
-  jue:{name:'Jueves',what:'Piernas + glúteos',ex:['leg-press','rdl-db','glute-rear-kick','standing-abductor','leg-curl','calf-seated'],
+  jue:{name:'Jueves',what:'Piernas + glúteos',ex:['leg-press','rdl-db','glute-rear-kick','standing-abductor','seated-adductor','leg-curl','calf-seated'],
     cardio:[{s:'treadmill',min:15,vals:[['Velocidad','4,5–5,5 km/h'],['Cuesta','6–10 %']],tip:'La cuesta es el botón «incline» o «inclinación». Empieza en 6.'}]},
   sab:{name:'Sábado',what:'Brazos + espalda',ex:['lat-pulldown','low-row','bent-over-row-db','db-curl','cable-triceps-overhead'],
     cardio:[{s:'stair-climber',min:10,vals:[['Velocidad','Baja'],['Esfuerzo','Suave']],tip:'Cada máquina numera los niveles a su manera. Elige uno bajo, que te deje hablar.'}]},
-  dom:{name:'Domingo',what:'Piernas + glúteos',ex:['leg-press','bulgarian-split-squat','hip-thrust-machine','leg-extension','leg-curl','calf-seated'],
+  dom:{name:'Domingo',what:'Piernas + glúteos',ex:['leg-press','bulgarian-split-squat','hip-thrust-machine','seated-abductor','seated-adductor','leg-extension','leg-curl','calf-seated'],
     cardio:[{s:'treadmill',min:15,vals:[['Velocidad','4,5–5,5 km/h'],['Cuesta','6–10 %']],tip:'La cuesta es el botón «incline» o «inclinación». Empieza en 6.'}]}
 };
 var TAGS={
   'lat-pulldown':['Espalda','Brazo'],'low-row':['Espalda','Brazo'],'bent-over-row-db':['Espalda','Brazo'],
   'arm-curl-machine':['Brazo'],'arm-extension-machine':['Brazo'],'db-curl':['Brazo'],'cable-triceps-overhead':['Brazo'],
   'leg-press':['Pierna'],'bulgarian-split-squat':['Pierna'],'hip-thrust-machine':['Pierna'],'leg-extension':['Pierna'],
-  'leg-curl':['Pierna'],'calf-seated':['Pierna'],'glute-rear-kick':['Pierna'],'standing-abductor':['Pierna'],'rdl-db':['Pierna'],
+  'leg-curl':['Pierna'],'calf-seated':['Pierna'],'glute-rear-kick':['Pierna'],'standing-abductor':['Pierna'],'seated-abductor':['Pierna'],'seated-adductor':['Pierna'],'rdl-db':['Pierna'],
   'ab-crunch-machine':['Abdomen'],'plank-dynamic':['Abdomen'],'lying-leg-raise':['Abdomen'],
   'home-plank':['Abdomen'],'home-dead-bug':['Abdomen'],'home-reverse-crunch':['Abdomen'],'home-side-plank':['Abdomen']
 };
@@ -606,8 +616,7 @@ function screenAvoid(){
   h+='<div class="head"><span class="kit" style="font-size:44px" aria-hidden="true">🚫</span><div><h1>Máquinas que mejor evitar</h1><p>Casi todas valen. Estas, con su porqué</p></div></div>';
   h+='<section class="s"><ul class="bul">'
     +'<li><span>🚫</span><span><b>No uses: jalón o press de hombro por detrás de la nuca.</b> El hombro queda abierto y girado hacia fuera, que es la postura donde más fácil se inestabiliza. No ganas nada frente a hacerlo por delante. Haz el jalón al pecho.</span></li>'
-    +'<li><span>⚠️</span><span><b>Con cuidado: extensión de cuádriceps.</b> Con la rodilla casi estirada carga más la rótula. Poco peso, despacio. Si te duele delante de la rodilla, sáltala: la prensa de piernas ya trabaja ese músculo.</span></li>'
-    +'<li><span>💤</span><span><b>No sirve para lo que se cree: aductor y abductor.</b> No son peligrosas y dan fuerza de cadera, pero no queman la grasa del muslo. Eso solo baja con comer y moverte en general.</span></li></ul></section>';
+    +'<li><span>⚠️</span><span><b>Con cuidado: extensión de cuádriceps.</b> Con la rodilla casi estirada carga más la rótula. Poco peso, despacio. Si te duele delante de la rodilla, sáltala: la prensa de piernas ya trabaja ese músculo.</span></li></ul></section>';
   h+='<section class="s"><p class="note"><b>Para todas:</b> ajusta bien asiento, almohadilla y agarres (el personal del gym te ayuda). Agujetas sí; un pinchazo en una articulación, para.</p></section>';
   return h+foot();
 }
